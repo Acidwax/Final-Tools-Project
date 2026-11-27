@@ -13,9 +13,9 @@ resource "docker_network" "app_net" {
   name = "app-network"
 }
 
-resource "docker_image" "nginx" {
-  name         = "nginx:alpine"
-  keep_locally = true
+# Custom image, built beforehand with: docker build -t custom-nginx:latest .
+data "docker_image" "web" {
+  name = "custom-nginx:latest"
 }
 
 resource "docker_image" "alpine" {
@@ -23,23 +23,15 @@ resource "docker_image" "alpine" {
   keep_locally = true
 }
 
-# Container 1: Nginx web server with bind-mounted index.html
 resource "docker_container" "web" {
   name  = "web"
-  image = docker_image.nginx.image_id
+  image = data.docker_image.web.id
 
   networks_advanced {
     name = docker_network.app_net.name
   }
-
-  volumes {
-    host_path      = abspath("${path.module}/html/index.html")
-    container_path = "/usr/share/nginx/html/index.html"
-    read_only      = true
-  }
 }
 
-# Container 2: Alpine test client (kept alive so docker exec works)
 resource "docker_container" "test_client" {
   name    = "test-client"
   image   = docker_image.alpine.image_id
