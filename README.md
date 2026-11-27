@@ -75,9 +75,4 @@ terraform destroy
 | `test.sh` | Sends a request to the web server and checks the response |
 | `.github/workflows/deploy.yml` | Defines the GitHub Actions workflow |
 
-## Real-world application
-
-This project is a small example of how CI/CD is used in real development environments. Instead of manually building an image, deploying infrastructure, and checking whether an application works, the pipeline handles those steps automatically.
-
-The same general process is used in larger projects: developers push changes, a pipeline builds and deploys the application, and automated tests check that the deployment was successful.
 
